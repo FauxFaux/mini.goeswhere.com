@@ -6,11 +6,18 @@ import { FuelElectric } from "./fuel-electric/page.tsx";
 import { HelloWorld } from "./hello-world/page.tsx";
 import { LocationPicker } from "./location-picker/page.tsx";
 import { StrengthStandards } from "./strength-standards/page.tsx";
+import { Travelator } from "./travelator/page.tsx";
 import { WasmExplorer } from "./wasm-explorer/page.tsx";
 import { Words } from "./words/page.tsx";
 
 /** The directory and router both use this catalogue. */
 export const tools = [
+  {
+    path: "/travelator",
+    title: "Travelator paradox",
+    description: "See why tying your shoelace on a moving walkway gets you there sooner.",
+    component: Travelator,
+  },
   {
     path: "/fuel-electric",
     title: "Petrol vs electric costs",

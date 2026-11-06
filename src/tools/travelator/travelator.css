@@ -1,0 +1,128 @@
+.travelator {
+  max-width: 58rem;
+}
+
+.travelator-controls,
+.travelator-track-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.travelator-controls {
+  margin-block: 1.5rem;
+}
+
+.travelator-time,
+.travelator-arrival {
+  font-variant-numeric: tabular-nums;
+}
+
+.travelator-track {
+  border-block-start: 1px solid var(--border);
+  padding-block: 1rem;
+}
+
+.travelator-track-heading {
+  justify-content: space-between;
+}
+
+.travelator-track h2,
+.travelator-status {
+  margin: 0;
+}
+
+.travelator-status {
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+.travelator-scene {
+  position: relative;
+  height: 100px;
+  margin: 0.25rem 1.5rem 0;
+}
+
+.travelator-scene > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.travelator-floor,
+.travelator-edge {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.travelator-belt {
+  fill: #334354;
+}
+
+.travelator-belt-mark {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.travelator-walker {
+  position: absolute;
+  top: 57px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  color: #17191c;
+  background: var(--accent);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.travelator-tying {
+  background: #ffcd85;
+  outline: 2px dashed #ffcd85;
+  outline-offset: 5px;
+}
+
+.travelator-route-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-inline: 1.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.travelator-timeline {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.travelator-timeline input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+.travelator-loop-note {
+  font-size: 0.875rem;
+}
+
+.travelator-result {
+  border-block: 1px solid var(--border);
+  padding-block: 1rem;
+}
+
+.travelator-result strong {
+  color: var(--accent);
+}
+
+.travelator-formula {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+}
