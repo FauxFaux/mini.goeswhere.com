@@ -101,24 +101,24 @@ describe("asynchronous calculator UI", () => {
     first.setSelectionRange(3, 3);
     await user.click(screen.getByRole("searchbox", { name: "Filter units" }));
     await user.type(screen.getByRole("searchbox", { name: "Filter units" }), "meter");
-    await user.click(screen.getByRole("button", { name: "Insert unit m", exact: true }));
+    await user.click(screen.getByRole("button", { name: "Insert unit m" }));
     expect(first.value).toBe("10 m + 2");
     expect(document.activeElement).toBe(first);
     expect(first.selectionStart).toBe(4);
     first.setSelectionRange(3, 4);
-    await user.click(screen.getByRole("button", { name: "Insert unit meter", exact: true }));
+    await user.click(screen.getByRole("button", { name: "Insert unit meter" }));
     expect(first.value).toBe("10 meter + 2");
     expect(first.selectionStart).toBe(8);
     expect(new URLSearchParams(window.location.hash.split("?")[1]).getAll("e")).toEqual([
       "10 meter + 2",
     ]);
-    await user.click(screen.getByRole("button", { name: "Add expression", exact: true }));
+    await user.click(screen.getByRole("button", { name: "Add expression" }));
     const second = screen.getByRole("textbox", { name: "Expression 2" }) as HTMLInputElement;
-    await user.click(screen.getByRole("button", { name: "Insert unit m", exact: true }));
+    await user.click(screen.getByRole("button", { name: "Insert unit m" }));
     expect(second.value).toBe("m");
     expect(first.value).toBe("10 meter + 2");
     await user.click(screen.getByRole("button", { name: "Remove expression 2" }));
-    await user.click(screen.getByRole("button", { name: "Insert unit m", exact: true }));
+    await user.click(screen.getByRole("button", { name: "Insert unit m" }));
     expect((screen.getByRole("textbox", { name: "Expression 2" }) as HTMLInputElement).value).toBe(
       "m",
     );
@@ -127,7 +127,7 @@ describe("asynchronous calculator UI", () => {
   it("creates an expression for a unit when none has been focused", () => {
     mock.calculate.mockResolvedValue(result("42"));
     mount();
-    fireEvent.click(screen.getByRole("button", { name: "Insert unit m", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: "Insert unit m" }));
     const input = screen.getByRole("textbox", { name: "Expression 2" }) as HTMLInputElement;
     expect(input.value).toBe("m");
     expect(document.activeElement).toBe(input);

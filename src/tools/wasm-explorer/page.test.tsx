@@ -68,12 +68,12 @@ describe("WASM explorer interactions", () => {
       screen.getByRole("searchbox", { name: "Search names and paths in this group" }),
       "named",
     );
-    expect(screen.getByRole("button", { name: "Code / named", exact: true })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Code / named" })).toBeTruthy();
     await user.clear(
       screen.getByRole("searchbox", { name: "Search names and paths in this group" }),
     );
-    await user.click(screen.getByRole("button", { name: "Code", exact: true }));
-    await user.click(screen.getByRole("button", { name: "named", exact: true }));
+    await user.click(screen.getByRole("button", { name: "Code" }));
+    await user.click(screen.getByRole("button", { name: "named" }));
     expect(screen.getByText(/Function 1; file offset/)).toBeTruthy();
     await user.type(
       screen.getByRole("searchbox", { name: "Search names and paths in this group" }),
@@ -97,7 +97,7 @@ describe("WASM explorer interactions", () => {
     upload("Emscripten symbol map (.symbols)", "1:Calculator::parse()", "good.symbols");
     await screen.findByRole("heading", { name: /local.wasm:/ });
     await user.selectOptions(screen.getByRole("combobox", { name: "Size view" }), "code");
-    expect(screen.getByRole("button", { name: "Calculator::parse()", exact: true })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Calculator::parse()" })).toBeTruthy();
     expect(
       (
         screen.getByRole("button", {
@@ -148,7 +148,7 @@ describe("WASM explorer interactions", () => {
       ).disabled,
     ).toBe(false);
     await user.selectOptions(screen.getByRole("combobox", { name: "Size view" }), "code");
-    expect(screen.getByRole("button", { name: "Example::entry()", exact: true })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Example::entry()" })).toBeTruthy();
   });
 
   it("reports a missing example asset and preserves the loaded binary", async () => {

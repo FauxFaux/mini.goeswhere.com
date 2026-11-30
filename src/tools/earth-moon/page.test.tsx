@@ -87,8 +87,8 @@ it("edits coordinates and UTC time, preserves unrelated query state, then restor
   render(<App />);
   const original = window.location.href;
   const length = window.history.length;
-  const latitude = screen.getByRole("spinbutton", { name: "Latitude", exact: true });
-  const longitude = screen.getByRole("spinbutton", { name: "Longitude", exact: true });
+  const latitude = screen.getByRole("spinbutton", { name: "Latitude" });
+  const longitude = screen.getByRole("spinbutton", { name: "Longitude" });
   const date = screen.getByLabelText("Date and time (UTC)") as HTMLInputElement;
   expect(date.value).toBe("2026-10-09T12:00");
   expect(window.location.href).toBe(original);
@@ -103,7 +103,7 @@ it("edits coordinates and UTC time, preserves unrelated query state, then restor
   act(() => navigateHash("/hello-world"));
   await screen.findByRole("textbox", { name: "Your name" });
   act(() => window.history.back());
-  const restored = await screen.findByRole("spinbutton", { name: "Latitude", exact: true });
+  const restored = await screen.findByRole("spinbutton", { name: "Latitude" });
   expect((restored as HTMLInputElement).value).toBe("-33.86");
   expect(persisted()).toMatchObject({
     location: { latitude: -33.86, longitude: 151.2 },
@@ -128,9 +128,9 @@ it("scrubs time immediately and discards pending writes when a shared link arriv
     window.location.hash = incoming;
   });
   await waitFor(() =>
-    expect(
-      (screen.getByRole("spinbutton", { name: "Latitude", exact: true }) as HTMLInputElement).value,
-    ).toBe("0"),
+    expect((screen.getByRole("spinbutton", { name: "Latitude" }) as HTMLInputElement).value).toBe(
+      "0",
+    ),
   );
   await new Promise((resolve) => setTimeout(resolve, 220));
   expect(window.location.hash).toBe(incoming);
@@ -151,9 +151,9 @@ it("updates from GPS and handles denied access locally", async () => {
   render(<App />);
   await user.click(screen.getByRole("button", { name: "Use my location" }));
   act(() => success!({ coords: { latitude: -33.9, longitude: 151.2 } } as GeolocationPosition));
-  expect(
-    (screen.getByRole("spinbutton", { name: "Latitude", exact: true }) as HTMLInputElement).value,
-  ).toBe("-33.9");
+  expect((screen.getByRole("spinbutton", { name: "Latitude" }) as HTMLInputElement).value).toBe(
+    "-33.9",
+  );
   await user.click(screen.getByRole("button", { name: "Use my location" }));
   act(() => failure!({ code: 1 } as GeolocationPositionError));
   expect(screen.getByRole("alert").textContent).toContain("Location access was declined");
@@ -172,14 +172,14 @@ it("ignores a late GPS result after another link arrives", async () => {
     window.location.hash = "/earth-moon?lat=10&lon=20&at=2026-10-10T00%3A00%3A00.000Z";
   });
   await waitFor(() =>
-    expect(
-      (screen.getByRole("spinbutton", { name: "Latitude", exact: true }) as HTMLInputElement).value,
-    ).toBe("10"),
+    expect((screen.getByRole("spinbutton", { name: "Latitude" }) as HTMLInputElement).value).toBe(
+      "10",
+    ),
   );
   act(() => success!({ coords: { latitude: -33.9, longitude: 151.2 } } as GeolocationPosition));
-  expect(
-    (screen.getByRole("spinbutton", { name: "Latitude", exact: true }) as HTMLInputElement).value,
-  ).toBe("10");
+  expect((screen.getByRole("spinbutton", { name: "Latitude" }) as HTMLInputElement).value).toBe(
+    "10",
+  );
 });
 
 it("preserves invalid links and offers recovery", async () => {
@@ -299,10 +299,10 @@ it("updates both strip gradients when the observer moves, and daylight when the 
   const year = screen.getByRole("slider", { name: "Time within this UTC year" });
   const originalDay = day.style.background;
   const originalYear = year.style.background;
-  fireEvent.input(screen.getByRole("spinbutton", { name: "Latitude", exact: true }), {
+  fireEvent.input(screen.getByRole("spinbutton", { name: "Latitude" }), {
     target: { value: "-33.8688" },
   });
-  fireEvent.input(screen.getByRole("spinbutton", { name: "Longitude", exact: true }), {
+  fireEvent.input(screen.getByRole("spinbutton", { name: "Longitude" }), {
     target: { value: "151.2093" },
   });
   fireEvent.click(screen.getByRole("button", { name: "update view" }));
@@ -471,7 +471,6 @@ it.each([
     frames.advance(501);
     const latitude = screen.getByRole("spinbutton", {
       name: "Latitude",
-      exact: true,
     }) as HTMLInputElement;
     fireEvent.input(latitude, { target: { value: "-30" } });
     frames.advance(750);
@@ -517,9 +516,9 @@ it("accepts a GPS location requested during playback without pausing", () => {
   fireEvent.click(screen.getByRole("button", { name: "Use my location" }));
   frames.advance(500);
   act(() => success!({ coords: { latitude: -33.9, longitude: 151.2 } } as GeolocationPosition));
-  expect(
-    (screen.getByRole("spinbutton", { name: "Latitude", exact: true }) as HTMLInputElement).value,
-  ).toBe("-33.9");
+  expect((screen.getByRole("spinbutton", { name: "Latitude" }) as HTMLInputElement).value).toBe(
+    "-33.9",
+  );
   frames.advance(1000);
   expect(
     screen
