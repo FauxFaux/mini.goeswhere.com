@@ -1,3 +1,4 @@
+import { A4Labels } from "./a4-labels/page.tsx";
 import { AnalogueClock } from "./analogue-clock/page.tsx";
 import { Calculator } from "./calculator/page.tsx";
 import { EarthMoon } from "./earth-moon/page.tsx";
@@ -71,6 +72,12 @@ export const tools = [
     title: "Words",
     description: "Search a British English dictionary with a regular expression.",
     component: Words,
+  },
+  {
+    path: "/a4-labels",
+    title: "A4 labels",
+    description: "Preview and print 14 identical labels on one A4 sheet.",
+    component: A4Labels,
   },
   {
     path: "/hello-world",

@@ -75,7 +75,10 @@ Catch expected calculation errors locally so one malformed expression does not b
 
 ## Commands and verification
 
-Use Node 24 on `PATH` and npm with the committed `package-lock.json`.
+Use npm with the committed `package-lock.json`. If you installed Node through Snap, add
+`/snap/bin` to the front of `PATH` (`export PATH="/snap/bin:$PATH"`) to use `/snap/bin/node`
+and Snap's `npm`. With fnm, prefix the commands below with `fnm exec --using=default --`
+to use your configured default, for example `fnm exec --using=default -- npm ci`.
 
 - `npm ci` installs the locked dependencies.
 - `npm run dev` starts Vite.
